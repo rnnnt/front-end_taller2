@@ -1,27 +1,44 @@
-import React from 'react'
-import { DataScroller } from 'primereact/datascroller'
-import { Image } from 'primereact/image'
-import { Panel } from 'primereact/panel'
+import React from 'react';
+import { DataScroller } from 'primereact/datascroller';
+import { Image } from 'primereact/image';
+import { Panel } from 'primereact/panel';
+import { Button } from 'primereact/button';
 
-function ClothingTable({clothing}) {
+function ClothingTable({ clothing, onViewComments }) {
   const itemTemplate = (c) => {
-    return <Panel header={c.title}>
-      <div className="row">
-        <div className="col">
-          <Image src={c.images} aria-label={c.title} width='100px'></Image>
+    return (
+      <Panel header={c.title}>
+        <div className="row">
+          <div className="col">
+            <Image src={c.images} alt={c.title} width="100px" />
+          </div>
+          <div className="col align-items-center">
+            <div className="row m-3">
+              <Button
+              icon="pi pi-comments"
+              label="Ver comentarios"
+              onClick={() => onViewComments(c)}
+            />
+            </div>
+            <div className="row">
+              <span>${c.price}</span>
+            </div>
+          </div>
         </div>
-        <div className="col">
-          <p>Price: {c.price}</p>
-        </div>
-      </div>
-    </Panel>
-  }
+      </Panel>
+    );
+  };
 
   return (
-    <>
-      <DataScroller value={clothing} itemTemplate={itemTemplate} rows={5} inline scrollHeight="500px" header="Scroll Down to Load More" />
-    </>
-  )
+    <DataScroller
+      value={clothing}
+      itemTemplate={itemTemplate}
+      rows={5}
+      inline
+      scrollHeight="500px"
+      header="Prendas disponibles"
+    />
+  );
 }
 
-export default ClothingTable
+export default ClothingTable;

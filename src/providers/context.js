@@ -1,6 +1,6 @@
 import React from "react"
 
-const PostsContext = React.createContext()
+const CommentContext = React.createContext()
 const ClothingContext = React.createContext()
 
-export {PostsContext, ClothingContext}
+export {CommentContext, ClothingContext}

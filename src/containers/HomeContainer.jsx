@@ -12,8 +12,19 @@ function HomeContainer() {
           </h2>
 
           <p className="text-center text-muted" style={{ fontSize: "0.95rem" }}>
-            Esta página web esta testeada para mostrar prendas usadas junto con comentarios de dichas prendas. Extrayendo 2 API; una para la extracción de las prendas y otra para los comentarios.
+          Esta página web esta testeada para mostrar prendas usadas junto con comentarios de dichas prendas. Extrayendo 2 API; 
+            <hr />
+            Una para la extracción de las prendas que se encuentra por platzi:
+            <br />
+            <a className='text-muted' href="https://fakeapi.platzi.com/en/rest/products/">Platzi Fake Store API</a>
+            <hr />
+            Y la otra API de JSONPlaceholder para extraer los comentarios:
+            <br />
+            <a className='text-muted' href="https://jsonplaceholder.typicode.com/comments">JSONPlaceholder - Comments</a>
           </p>
+          
+          <p></p>
+          
 
           <div className="text-center mt-4">
             <span className="text-secondary" style={{ fontSize: "0.9rem" }}>
